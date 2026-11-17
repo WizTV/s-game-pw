@@ -1,0 +1,65 @@
+:host { display: block; }
+.game-container {
+  --play-height: calc(100dvh - 160px);
+  --board-size: min(560px, max(240px, calc(var(--play-height) - 200px)));
+  max-width: 1160px;
+  margin: auto;
+  padding: 12px 16px;
+}
+.game-container:has(.room-bar) { --play-height: calc(100dvh - 232px); }
+.game-container:has(.play-area) .page-header .eyebrow { display: none; }
+.game-container:has(.play-area) h1 { margin: 0; font-size: 28px; line-height: 1.1; }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.eyebrow { color: #647d70; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+h1 { margin: 4px 0; font-size: clamp(24px, 4vw, 32px); letter-spacing: -1.5px; }
+h1 span { color: #5b7766; font-weight: 400; }
+nav { display: flex; gap: 8px; }
+nav button { padding: 6px 10px; }
+.message-bar { margin: 6px 0; padding: 6px 12px; border-left: 4px solid #47755a; background: #e6eee6; border-radius: 6px; min-height: 18px; font-size: 14px; line-height: 1.3; }
+.panel { background: #fffdf8; border: 1px solid #dcded3; border-radius: 14px; padding: 20px; }
+.lobby { max-width: 800px; margin: 36px auto; text-align: center; padding: clamp(20px, 5vw, 48px); }
+.lobby h2 { font-size: 28px; margin-bottom: 12px; }
+.muted { color: #69756e; font-size: 14px; line-height: 1.6; }
+.mode-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; }
+.mode-options button { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 24px 16px; border: 2px solid #e1e4d9; background: #fafaf4; }
+.mode-options span { font-size: 12px; font-weight: 400; }
+.mode-options .chosen { border-color: #3c6b51; background: #edf3e9; }
+.field { display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 14px; font-weight: 600; max-width: 340px; margin: 16px auto; }
+input { font: inherit; border: 1px solid #bac8ba; border-radius: 8px; padding: 12px; background: white; min-width: 0; }
+.join-room { border-top: 1px solid #e1e4d9; margin: 24px 0; padding-top: 8px; }
+.play-area { display: grid; grid-template-columns: minmax(0, var(--board-size)) 230px; justify-content: center; gap: 20px; max-width: 1060px; margin: auto; align-items: start; }
+.board-area { min-width: 0; }
+aside { display: flex; flex-direction: column; gap: 12px; height: var(--play-height); min-height: 0; }
+app-history-component { flex: 1; min-height: 0; overflow: hidden; }
+.game-tools { padding: 12px; flex-shrink: 0; }
+.game-tools p { margin: 0 0 8px; font-size: 13px; }
+.game-tools button { width: 100%; margin-top: 6px; padding: 6px 10px; }
+.legend { display: flex; justify-content: center; gap: 2px 8px; flex-wrap: wrap; font-size: 10px; color: #67766c; margin: 6px 0; }
+.room-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; padding: 4px 12px; font-size: 13px; line-height: 1.25; }
+.room-bar button { padding: 4px 10px; font-size: 13px; }
+.room-code { letter-spacing: 4px; user-select: all; }
+.handover, .result { text-align: center; margin: 8px 0; padding: 12px; }
+.handover h2 { margin: 0 0 6px; font-size: 18px; }
+.handover p { margin: 0 0 8px; font-size: 13px; }
+.rules { margin-top: 20px; line-height: 1.7; }
+.rules h2 { margin-top: 0; }
+footer { text-align: center; font-size: 11px; color: #788579; margin-top: 8px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 20; background: #15291de0; display: grid; place-items: center; padding: 16px; overflow: auto; }
+.modal { width: min(460px, 90vw); box-sizing: border-box; text-align: center; }
+.modal button { margin: 4px; }
+.alphabet { display: grid; grid-template-columns: repeat(6, 1fr); margin: 20px 0; }
+.alphabet button { padding: 12px 0; }
+@media (max-width: 800px) {
+  .game-container { padding: 12px; }
+  .mode-options { grid-template-columns: 1fr; }
+  .mode-options button { padding: 16px; gap: 6px; }
+  .room-bar { flex-wrap: wrap; font-size: 13px; }
+  .page-header { align-items: flex-start; }
+  .eyebrow { font-size: 9px; letter-spacing: 1px; }
+}
+@media (max-width: 640px) {
+  nav { flex-direction: column; }
+  .play-area { grid-template-columns: minmax(0, var(--board-size)); }
+  aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: auto; gap: 12px; }
+  app-history-component { max-height: 220px; }
+}

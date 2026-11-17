@@ -1,0 +1,24 @@
+<div class="score-panel">
+  <div class="players">
+    <div class="player" [class.active]="currentPlayer() === 1 && !isGameOver()">
+      <span class="player-name">{{ names()[0] }}</span>
+      <span class="player-score">{{ scores()[0] }}</span>
+    </div>
+    <div class="player" [class.active]="currentPlayer() === 2 && !isGameOver()">
+      <span class="player-name">{{ names()[1] }}</span>
+      <span class="player-score">{{ scores()[1] }}</span>
+    </div>
+  </div>
+
+  @if (lastMove()) {
+    <div class="last-move">
+      @for (word of lastMove()!.words!; track $index) {
+        <div class="word-line">{{ word.text }} — {{ word.score }} pkt</div>
+      }
+      @if (lastMove()!.bingo) {
+        <div class="word-line bingo">7 płytek! +50 pkt</div>
+      }
+    </div>
+  }
+
+</div>

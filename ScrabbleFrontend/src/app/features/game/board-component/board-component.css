@@ -1,0 +1,63 @@
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-template-rows: repeat(15, minmax(0, 1fr));
+  gap: 1px;
+  /* both side columns must fit the 11rem history panel (plus the
+     container padding), so the board stays perfectly centered */
+  width: 100%;
+  box-sizing: border-box;
+  aspect-ratio: 1 / 1;
+  border: 2px solid #333;
+}
+
+.cell {
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #dce5d2;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  font-family: console, monospace;
+  font-size: clamp(0.4rem, 1.5vw, 0.6rem);
+  font-weight: 700;
+  color: #555;
+  user-select: none;
+  line-height: 1;
+}
+.cell:disabled { opacity: 1; cursor: default; }
+.cell:not(:disabled):hover { filter: brightness(1.09); }
+.cell:focus-visible { z-index: 1; outline: 3px solid #122b1b; outline-offset: -3px; }
+
+/* A tile fills its cell and never forces the grid to grow */
+.cell > app-tile {
+  width: 100%;
+  height: 100%;
+}
+
+.premium-label {
+  font-size: clamp(0.42rem, 1.35vw, 0.7rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+
+/* Tiles placed but not confirmed yet */
+.cell.pending {
+  outline: 3px dashed #4caf50;
+  outline-offset: -3px;
+}
+
+/* Premium square colors matching the Scrabble board */
+.TWD { background-color: #e53935; color: white; }  /* Triple Word */
+.WLD { background-color: #ef9a9a; color: #333; }  /* Double Word */
+.LTT { background-color: #0d47a1; color: white; }  /* Triple Letter */
+.LTD { background-color: #1e88e5; color: white; }  /* Double Letter */
+.LWD { background-color: #90caf9; color: #333; }   /* Light Double Letter */
+.STAR { background-color: #fdd835; color: #333; }  /* Center Star */

@@ -1,0 +1,14 @@
+Słownik SJP.PL - wersja do gier słownych.
+Autor i źródło: SJP.PL, https://sjp.pl/
+Pobieranie: https://sjp.pl/sl/growy/
+Zasady dopuszczalności: https://sjp.pl/sl/dp.phtml
+
+W projekcie korzystamy z licencji Creative Commons Attribution 4.0
+International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+SJP.PL udostępnia również alternatywną licencję GPL 2.
+
+Plik slowa.txt pochodzi z oficjalnego archiwum wskazanego w source.json.
+Nie zmieniono zawartości pobranego pliku. Podczas wczytywania program
+normalizuje wielkość liter i pomija słowa, których nie da się ułożyć
+na planszy 15 × 15 z polskich płytek.
+To słownik SJP.PL do gier, a nie oficjalny słownik turniejowy OSPS.

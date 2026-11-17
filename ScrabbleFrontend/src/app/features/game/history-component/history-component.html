@@ -1,0 +1,30 @@
+<div class="history-panel">
+  <h2 class="history-title">Historia partii</h2>
+  <div class="history-list">
+    @if (history().length === 0) {
+      <div class="history-line history-empty">Brak ruchów</div>
+    }
+    @for (entry of history(); track $index) {
+      @if (entry.type !== 'play') {
+        <div class="history-line">
+          <span class="history-player">G{{ entry.player }}</span>
+          <span>{{ entry.type === 'pass' ? 'Pas' : entry.type === 'exchange' ? 'Wymiana płytek' : 'Poddanie' }}</span>
+        </div>
+      }
+      @for (word of entry.words; track word.text) {
+        <div class="history-line">
+          <span class="history-player">G{{ entry.player }}</span>
+          <span class="history-word">{{ word.text }}</span>
+          <span class="history-score">{{ word.score }} pkt</span>
+        </div>
+      }
+      @if (entry.bingo) {
+        <div class="history-line history-bingo">
+          <span class="history-player">G{{ entry.player }}</span>
+          <span class="history-word">7 płytek</span>
+          <span class="history-score">+50 pkt</span>
+        </div>
+      }
+    }
+  </div>
+</div>

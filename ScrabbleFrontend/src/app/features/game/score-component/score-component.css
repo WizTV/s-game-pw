@@ -1,0 +1,84 @@
+.score-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  /* same width formula as the board, so the panel aligns with it */
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.players {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.player {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: #f0f0f0;
+  border: 2px solid transparent;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.player-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.player-score { flex-shrink: 0; }
+
+.player.active {
+  border-color: #4caf50;
+  background: #e8f5e9;
+}
+
+.player-score {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem;
+}
+
+.last-move {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: 0.8rem;
+  color: #444;
+  text-align: right;
+  max-width: 40%;
+  max-height: 36px;
+  overflow: auto;
+}
+
+.word-line.bingo {
+  color: #e65100;
+  font-weight: 700;
+}
+
+.game-over {
+  text-align: center;
+}
+
+.game-over p {
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  color: #333;
+}
+
+.btn-new {
+  padding: 0.35rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #43a047;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-new:hover {
+  background: #2e7d32;
+}

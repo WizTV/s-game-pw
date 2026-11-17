@@ -1,0 +1,8 @@
+.idea/
+*.iml
+.vscode/
+*.log
+**/bin/
+**/obj/
+**/App_Data/
+/publish/

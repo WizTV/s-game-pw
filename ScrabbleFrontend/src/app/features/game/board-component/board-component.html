@@ -1,0 +1,26 @@
+<div class="board-grid" role="group" aria-label="Plansza 15 na 15">
+  
+  @for (cell of board; track $index) {
+    <button
+      type="button"
+      class="cell {{ layout[$index] }}"
+      [attr.aria-label]="cellLabel($index)"
+      [disabled]="!canPlay() || (!!cell && !isPending($index))"
+      [class.pending]="isPending($index)"
+      (click)="onCellClick($index)"
+      (dragover)="onDragOver($index, $event)"
+      (drop)="onDrop($index, $event)">
+      
+      @if (cell) {
+        <app-tile
+          [letter]="cell.letter || ' '"
+          [points]="cell.points"
+          [color]="cell.color"
+          [attr.draggable]="isPending($index) && canPlay()"
+          (dragstart)="onPendingDragStart(cell.id, $event)" />
+      } @else {
+        <span class="premium-label">{{ getPremiumLabel($index) }}</span>
+      }
+    </button>
+  }
+</div>

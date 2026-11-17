@@ -1,0 +1,82 @@
+.history-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  font-size: 0.8rem;
+}
+
+.history-title {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333;
+  text-align: center;
+}
+
+/* Window for the last 6 lines — the full history scrolls inside */
+.history-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fafafa;
+  scrollbar-width: thin;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 3px;
+}
+
+.history-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.9rem;
+  padding: 0 0.5rem;
+  border-bottom: 1px solid #eee;
+}
+
+.history-line:last-child {
+  border-bottom: none;
+}
+
+.history-player {
+  flex-shrink: 0;
+  width: 1.4rem;
+  font-weight: 700;
+  color: #546e7a;
+}
+
+.history-word {
+  flex: 1;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-score {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  color: #444;
+}
+
+.history-bingo {
+  background: #fff3e0;
+  color: #e65100;
+  font-weight: 700;
+}
+
+.history-empty {
+  justify-content: center;
+  color: #999;
+}

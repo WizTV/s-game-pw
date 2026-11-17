@@ -1,0 +1,55 @@
+<div class="rack-wrapper">
+  <div class="bag-status">
+    <span>Twoja podstawka · zaznacz literę i kliknij pole</span>
+  </div>
+
+  <!-- The rack tray -->
+  <div class="rack-tray" (dragover)="onDragOverRack($event)" (drop)="onDropOnRack($event)">
+    @for (tile of rack(); track tile.id) {
+      <button
+        type="button"
+        class="rack-slot"
+        [class.selected]="isSelected(tile.id)"
+        [disabled]="!canPlay()"
+        [attr.aria-label]="(tile.letter || 'Blank') + ', ' + tile.points + ' pkt'"
+        [attr.aria-pressed]="isSelected(tile.id)"
+        [attr.draggable]="canPlay()"
+        (click)="toggleSelection(tile.id)"
+        (dragstart)="onDragStart(tile.id, $event)">
+        <app-tile
+          [letter]="tile.letter || '?'"
+          [points]="tile.points"
+          [color]="tile.color" />
+      </button>
+    }
+    <!-- Empty slots as placeholders -->
+    @for (empty of emptySlots(); track $index) {
+      <div class="rack-slot empty-slot"></div>
+    }
+  </div>
+
+  <!-- Action buttons -->
+  <div class="rack-actions">
+    @if (hasPending()) {
+      <button class="btn btn-confirm" [disabled]="!canPlay()" (click)="confirmMove()">
+        {{ busy() ? 'Sprawdzanie…' : 'Potwierdź ruch' }}
+      </button>
+      <button class="btn btn-cancel" [disabled]="!canPlay()" (click)="cancelMove()">Cofnij</button>
+    } @else {
+      @if (canExchange()) {
+        <button class="btn btn-exchange" (click)="exchange()">Wymień</button>
+      }
+      <button class="btn btn-skip" [disabled]="!canPlay()" (click)="skipTurn()">Pas</button>
+      <button class="btn" [disabled]="!canPlay()" (click)="shuffle()">Pomieszaj</button>
+    }
+    @if (selectedCount() > 0) {
+      <button class="btn btn-clear" (click)="clearSelection()">Wyczyść zaznaczenie</button>
+    }
+  </div>
+  @if (preview(); as move) {
+    <p class="preview">Podgląd: {{ move.total }} pkt {{ move.bingo ? '(+50 za 7 płytek)' : '' }} · słownik sprawdzany po zatwierdzeniu</p>
+  }
+  @if (selectedCount() > 0 && !hasPending() && bagCount() < 7) {
+    <p class="preview">Wymiana niedostępna: w worku musi być co najmniej 7 płytek.</p>
+  }
+</div>

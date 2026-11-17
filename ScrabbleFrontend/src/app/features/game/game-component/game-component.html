@@ -1,0 +1,156 @@
+<main class="game-container">
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">100 PŁYTEK · 32 LITERY · TWOJE SŁOWA</span>
+      <h1>Scrabble <span>po polsku</span></h1>
+    </div>
+    <nav aria-label="Menu gry">
+      <button (click)="showRules = !showRules" [attr.aria-expanded]="showRules">Zasady</button>
+      @if (gameService.game() && !showMenu) {
+        <button (click)="showMenu = true" [disabled]="gameService.busy()">Tryby gry</button>
+      }
+    </nav>
+  </header>
+
+  @if (showRules) {
+    <section class="rules panel">
+      <h2>Jak grać?</h2>
+      <p>Zaznacz literę na podstawce i kliknij pole planszy lub przeciągnij płytkę.
+        Kliknięcie niezatwierdzonej płytki zwraca ją na podstawkę.
+        Dla blanka wybierz literę — przez całą partię jest wart 0 punktów.</p>
+      <p>Pierwsze słowo musi mieć co najmniej 2 litery i przechodzić przez środek.
+        Każdy kolejny ruch musi łączyć się z planszą. Wszystkie nowe słowa sprawdza polski słownik projektu.</p>
+      <p>2L / 3L mnożą wartość litery, 2W / 3W wartość słowa. Gwiazdka to 2W.
+        Premie działają tylko przy pierwszym położeniu płytki.
+        Użycie 7 płytek w jednym ruchu daje dodatkowe 50 punktów.</p>
+      <p>Wymiana zużywa turę i wymaga co najmniej 7 płytek w worku.
+        Koniec następuje po opróżnieniu worka i podstawki jednego gracza albo po 6 turach z rzędu bez punktów
+        (także wymianach). Pozostałe litery są odejmowane od wyników; gracz, który opróżnił podstawkę,
+        otrzymuje dodatkowo wartość liter przeciwnika.</p>
+    </section>
+  }
+
+  <div class="message-bar" role="status" aria-live="polite">{{ message() }}</div>
+
+  @if (!gameService.game() || showMenu) {
+    <section class="lobby panel">
+      <span class="eyebrow">DOBRE SŁOWA ŁĄCZĄ</span>
+      <h2>Na jaką partię masz ochotę?</h2>
+      <p class="muted">Zagraj przy jednym stole, zmierz się z komputerem lub zaproś kogoś online.</p>
+      <div class="mode-options" role="group" aria-label="Tryb gry">
+        <button [class.chosen]="mode === 'local'" [attr.aria-pressed]="mode === 'local'" (click)="mode = 'local'">
+          <strong>Przy jednym stole</strong><span>2 osoby · jedno urządzenie</span>
+        </button>
+        <button [class.chosen]="mode === 'bot'" [attr.aria-pressed]="mode === 'bot'" (click)="mode = 'bot'">
+          <strong>Z komputerem</strong><span>Ty kontra polski słownik</span>
+        </button>
+        <button [class.chosen]="mode === 'online'" [attr.aria-pressed]="mode === 'online'" (click)="mode = 'online'">
+          <strong>Ze znajomym online</strong><span>2 urządzenia · kod pokoju</span>
+        </button>
+      </div>
+      <label class="field">Twoja nazwa
+        <input [(ngModel)]="name" maxlength="24" autocomplete="nickname" placeholder="Nazwa gracza" />
+      </label>
+      <button class="primary" [disabled]="gameService.busy() || !name.trim()" (click)="start()">
+        {{ gameService.busy() ? 'Łączenie…' : mode === 'online' ? 'Utwórz pokój' : 'Rozpocznij grę' }}
+      </button>
+      @if (mode === 'online') {
+        <div class="join-room">
+          <label class="field">Masz kod od znajomego?
+            <input [(ngModel)]="roomCode" maxlength="6" placeholder="Kod pokoju" autocapitalize="characters" />
+          </label>
+          <button [disabled]="gameService.busy() || roomCode.trim().length !== 6 || !name.trim()" (click)="start(true)">
+            Dołącz do pokoju
+          </button>
+          <p class="muted">Obie osoby muszą otworzyć aplikację z tego samego serwera.</p>
+        </div>
+      }
+      @if (gameService.game()) {
+        <button (click)="showMenu = false">Wróć do bieżącej partii</button>
+        <p class="muted">Nowa partia zastąpi zapis dostępu w tej karcie.</p>
+      } @else if (gameService.hasSession()) {
+        <button [disabled]="gameService.busy()" (click)="gameService.refresh()">Odśwież stan</button>
+      }
+    </section>
+  } @else {
+    @if (gameService.game(); as game) {
+      @if (game.mode === 'online') {
+        <section class="room-bar panel">
+          <span>Pokój: <strong class="room-code">{{ game.code }}</strong></span>
+          <span>Grasz jako {{ game.names[game.yourPlayer - 1] }} (G{{ game.yourPlayer }})</span>
+          <button (click)="gameService.refresh()" [disabled]="gameService.busy()">Odśwież stan</button>
+        </section>
+      }
+      <div class="play-area">
+        <section class="board-area" aria-label="Rozgrywka">
+          <app-score-component />
+          <app-board-component />
+          <div class="legend">
+            <span>2L / 3L — premia literowa</span><span>2W / 3W — premia słowna</span><span>★ — środek, 2W</span>
+          </div>
+          @if (gameService.handover()) {
+            <section class="handover panel" aria-label="Przekazanie urządzenia">
+              <h2>Teraz {{ game.names[game.currentPlayer - 1] }}</h2>
+              <p>Przekaż urządzenie drugiej osobie. Litery pozostają ukryte.</p>
+              <button class="primary" (click)="gameService.handover.set(false)">Pokaż moje litery</button>
+            </section>
+          } @else if (!game.isGameOver) {
+            <app-rack-component />
+          }
+        </section>
+        <aside>
+          <app-history-component />
+          <section class="panel game-tools">
+            <p>Worek: <strong>{{ game.bagCount }}</strong> płytek</p>
+            <p>Podstawki: {{ game.rackCounts[0] }} / {{ game.rackCounts[1] }}</p>
+            @if (game.mode === 'bot') {
+              <p class="muted">Komputer szuka punktujących słów i sprawdza krzyżówki.</p>
+            }
+            <button (click)="gameService.refresh()" [disabled]="gameService.busy()">Odśwież stan</button>
+            @if (gameService.canPlay()) {
+              <button class="danger" (click)="confirmResign = true">Poddaj partię</button>
+            }
+          </section>
+        </aside>
+      </div>
+      @if (game.isGameOver) {
+        <section class="panel result" role="status">
+          <h2>{{ gameService.getWinnerText() }}</h2>
+          <p>{{ game.endReason }}</p>
+          <p>Odjęte litery: {{ game.names[0] }} −{{ game.deductions[0] }} pkt,
+            {{ game.names[1] }} −{{ game.deductions[1] }} pkt.</p>
+          <button class="primary" (click)="showMenu = true">Zagraj ponownie</button>
+        </section>
+      }
+    }
+  }
+
+  <footer>Słownik do gier: <a href="https://sjp.pl/sl/growy/" target="_blank" rel="noopener noreferrer">SJP.PL</a>
+    · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+    · Nieoficjalna implementacja gry</footer>
+</main>
+
+@if (gameService.blankChoice()) {
+  <div class="modal-backdrop">
+    <section class="panel modal" role="dialog" aria-modal="true" aria-labelledby="blank-title">
+      <h2 id="blank-title">Jaką literą jest blank?</h2>
+      <p>Wybrana litera pozostanie na planszy. Wartość blanka: 0 pkt.</p>
+      <div class="alphabet">
+        @for (letter of alphabet; track letter) {
+          <button (click)="gameService.chooseBlank(letter)">{{ letter }}</button>
+        }
+      </div>
+      <button (click)="gameService.blankChoice.set(null)">Anuluj</button>
+    </section>
+  </div>
+}
+@if (confirmResign) {
+  <div class="modal-backdrop">
+    <section class="panel modal" role="dialog" aria-modal="true" aria-labelledby="resign-title">
+      <h2 id="resign-title">Poddać partię?</h2>
+      <p>Przeciwnik wygra. Tej operacji nie można cofnąć.</p>
+      <button class="danger" (click)="resign()">Tak, poddaję partię</button>
+      <button (click)="confirmResign = false">Wróć do gry</button>
+    </section>
+  </div>
+}
